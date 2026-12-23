@@ -101,18 +101,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.users : (
-        v.employee_id == null || (length(v.employee_id) <= 16)
+        v.employee_id == null || (length(v.employee_id) >= 0 && length(v.employee_id) <= 16)
       )
     ])
-    error_message = "must be at most 16 characters"
+    error_message = "must be between 0 and 16 characters"
   }
   validation {
     condition = alltrue([
       for k, v in var.users : (
-        v.employee_type == null || (length(v.employee_type) <= 64)
+        v.employee_type == null || (length(v.employee_type) >= 0 && length(v.employee_type) <= 64)
       )
     ])
-    error_message = "must be at most 64 characters"
+    error_message = "must be between 0 and 64 characters"
   }
   validation {
     condition = alltrue([
